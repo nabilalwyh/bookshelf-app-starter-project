@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf App</title>
+
+    <!-- Styles & Script -->
+    <link rel="stylesheet" href="assets/style/style.css" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h1>Bookshelf App</h1>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Tambah Buku -->
+      <section>
+        <div class="content-card">
+          <h2>Tambah Buku Baru</h2>
+          <form id="bookForm" data-testid="bookForm">
+            <div>
+              <label for="bookFormTitle">Judul</label>
+              <input
+                id="bookFormTitle"
+                type="text"
+                required
+                data-testid="bookFormTitleInput"
+                placeholder="Input Judul Buku"
+              />
+            </div>
+            <div>
+              <label for="bookFormAuthor">Penulis</label>
+              <input
+                id="bookFormAuthor"
+                type="text"
+                required
+                data-testid="bookFormAuthorInput"
+                placeholder="Input Penulis"
+              />
+            </div>
+            <div>
+              <label for="bookFormYear">Tahun</label>
+              <input
+                id="bookFormYear"
+                type="number"
+                required
+                data-testid="bookFormYearInput"
+                placeholder="Input Tahun"
+                min="0" 
+              />
+            </div>
+            <div class="checkbox-container">
+              <label for="bookFormIsComplete">Selesai dibaca</label>
+              <input
+                id="bookFormIsComplete"
+                type="checkbox"
+                data-testid="bookFormIsCompleteCheckbox"
+              />
+            </div>
+            <button
+              id="bookFormSubmit"
+              class="button-primary button-full"
+              type="submit"
+              data-testid="bookFormSubmitButton"
+            >
+              Masukkan Buku ke rak <span>Belum selesai dibaca</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Edit Buku -->
+      <section class="edit-section hidden">
+        <div class="modal-overlay">
+          <div class="edit-section-container">
+            <h2>Edit Buku</h2>
+            <form id="bookEditForm" data-testid="bookEditForm">
+              <div>
+                <label for="bookEditFormTitle">Judul</label>
+                <input
+                  id="bookEditFormTitle"
+                  type="text"
+                  required
+                  data-testid="bookEditFormTitleInput"
+                />
+              </div>
+              <div>
+                <label for="bookEditFormAuthor">Penulis</label>
+                <input
+                  id="bookEditFormAuthor"
+                  type="text"
+                  required
+                  data-testid="bookEditFormAuthorInput"
+                />
+              </div>
+              <div>
+                <label for="bookEditFormYear">Tahun</label>
+                <input
+                  id="bookEditFormYear"
+                  type="number"
+                  required
+                  data-testid="bookEditFormYearInput"
+                />
+              </div>
+              <div class="checkbox-container">
+                <label for="bookEditFormIsComplete">Selesai dibaca</label>
+                <input
+                  id="bookEditFormIsComplete"
+                  type="checkbox"
+                  data-testid="bookEditFormIsCompleteCheckbox"
+                />
+              </div>
+              <div class="edit-section-button-wrapper">
+                <button
+                  id="bookEditFormSubmit"
+                  type="submit"
+                  data-testid="bookEditFormSubmitButton"
+                  class="button-primary"
+                >
+                  Edit dan Simpan Buku
+                </button>
+                <button
+                  type="button"
+                  class="button-delete"
+                  id="cancelEditButton"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cari Buku -->
+      <section>
+        <div class="content-card">
+          <h2>Cari Buku</h2>
+          <form id="searchBook" data-testid="searchBookForm">
+            <label for="searchBookTitle">Judul</label>
+            <div class="search-section-button-wrapper">
+              <input
+                id="searchBookTitle"
+                type="text"
+                data-testid="searchBookFormTitleInput"
+                placeholder="Input Judul yang Ingin dicari"
+              />
+              <button
+                id="searchSubmit"
+                type="submit"
+                data-testid="searchBookFormSubmitButton"
+                class="button-primary button-search"
+              >
+                Cari
+              </button>
+            </div>
+            <div class="book-card-container" id="searchBookList"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Rak Belum Selesai -->
+      <section>
+        <div class="content-card">
+          <h2>Belum selesai dibaca</h2>
+          <div
+            id="incompleteBookList"
+            data-testid="incompleteBookList"
+          >
+            <div data-bookid="123123123" data-testid="bookItem">
+              <h3 data-testid="bookItemTitle">Judul Buku 1</h3>
+              <p data-testid="bookItemAuthor">Penulis: Penulis Buku 1</p>
+              <p data-testid="bookItemYear">Tahun: 2030</p>
+              <div class="button-container">
+                <button
+                  data-testid="bookItemIsCompleteButton"
+                  class="button-primary"
+                >
+                  Selesai dibaca
+                </button>
+                <button
+                  data-testid="bookItemDeleteButton"
+                  class="button-delete button-book"
+                >
+                  <img src="assets/img/delete.svg" alt="delete icon" />
+                </button>
+                <button
+                  data-testid="bookItemEditButton"
+                  class="button-edit button-book"
+                >
+                  <img src="assets/img/edit.svg" alt="edit icon" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rak Selesai -->
+      <section>
+        <div class="content-card">
+          <h2>Selesai dibaca</h2>
+          <div
+            id="completeBookList"
+            data-testid="completeBookList"
+          >
+            <div data-bookid="456456456" data-testid="bookItem">
+              <h3 data-testid="bookItemTitle">Judul Buku 2</h3>
+              <p data-testid="bookItemAuthor">Penulis: Penulis Buku 2</p>
+              <p data-testid="bookItemYear">Tahun: 2030</p>
+              <div class="button-container">
+                <button
+                  data-testid="bookItemIsCompleteButton"
+                  class="button-primary"
+                >
+                  Selesai dibaca
+                </button>
+                <button
+                  data-testid="bookItemDeleteButton"
+                  class="button-delete button-book"
+                >
+                  <img src="assets/img/delete.svg" alt="delete icon" />
+                </button>
+                <button
+                  data-testid="bookItemEditButton"
+                  class="button-edit button-book"
+                >
+                  <img src="assets/img/edit.svg" alt="edit icon" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
