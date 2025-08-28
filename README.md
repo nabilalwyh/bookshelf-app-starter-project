@@ -1,14 +1,14 @@
 # Bookshelf App Starter Project
 
-Ini adalah starter project untuk siswa yang sedang mengerjakan tugas akhir kelas Belajar Membuat Front-End Web untuk Pemula.
+Ini adalah hasil project saya untuk tugas akhir kelas Belajar Membuat Front-End Web untuk Pemula.
 
 ## Ketentuan Pengerjaan Tugas
 
-Untuk mempermudah penilaian submission yang dikirim, Anda perlu memahami ketentuan-ketentuan berikut dalam mengerjakan tugas ini.
+Untuk mempermudah penilaian submission yang dikirim, berikut adalah ketentuan-ketentuan dalam mengerjakan tugas ini.
 
-- Anda dilarang mengedit atau menghapus atribut `data-testid` pada elemen-elemen HTML.
-- Ini masih berkaitan dengan poin sebelumnya. Jika Anda memiliki kebutuhan seperti styling elemen dan perlu menambahkan atribut seperti class, itu tidak dilarang selama atribut `data-testid` beserta nilainya tidak diubah atau dihapus.
-- Dalam menampilkan data-data buku, Anda wajib memberikan beberapa atribut pada setiap elemennya.
+- Dilarang mengedit atau menghapus atribut `data-testid` pada elemen-elemen HTML.
+- Ini masih berkaitan dengan poin sebelumnya. Jika memiliki kebutuhan seperti styling elemen dan perlu menambahkan atribut seperti class, itu tidak dilarang selama atribut `data-testid` beserta nilainya tidak diubah atau dihapus.
+- Dalam menampilkan data-data buku, wajib memberikan beberapa atribut pada setiap elemennya.
 
   - `data-bookid`: menampung nilai ID masing-masing buku.
   - `data-testid`: penanda jenis data buku yang ditampilkan. Berikut daftarnya.
@@ -20,7 +20,7 @@ Untuk mempermudah penilaian submission yang dikirim, Anda perlu memahami ketentu
     - `bookItemDeleteButton`: tombol untuk menghapus buku.
     - `bookItemEditButton`: tombol untuk mengubah data buku.
 
-  Agar pengerjaan tugas lebih mudah, Anda dapat mengikuti templat buku berikut.
+  Agar pengerjaan tugas lebih mudah, ikuti templat buku berikut.
 
 ```html
 <div data-bookid="{{ ID_buku }}" data-testid="bookItem">
